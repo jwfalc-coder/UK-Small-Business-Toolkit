@@ -47,7 +47,7 @@
       "name": "What interest does HMRC charge on late corporation tax?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "HMRC charges late payment interest from the day after the payment due date (9 months and 1 day after the accounting period end for small companies) until the date you pay. The interest rate is the Bank of England base rate plus 2.5%. Interest accrues daily and is not deductible as a business expense."
+        "text": "HMRC charges late payment interest from the day after the payment due date (9 months and 1 day after the accounting period end for small companies) until the date you pay. The interest rate is the Bank of England base rate plus 4% (8% from 24 November 2026). Interest is simple, not compound, and accrues daily. For companies, late payment interest on corporation tax is treated as a non-trading loan relationship debit, so it can be deducted."
       }
     },
     {
@@ -55,7 +55,7 @@
       "name": "Does filing a tax return late attract penalties as well?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Filing a corporation tax return (CT600) late incurs a £100 penalty if up to 3 months late, rising to £200 if more than 3 months late. If the return is more than 6 months late HMRC may issue a tax determination that you must pay immediately. Further penalties of 10% of outstanding tax apply at 6 and 12 months late."
+        "text": "Yes. Filing a corporation tax return (CT600) late incurs a £200 penalty if up to 3 months late, rising to £400 if more than 3 months late, for returns due on or after 1 April 2026 (previously £100 and £200). If a return is late three times in a row, the penalties are £1,000 and £2,000. If the return is more than 6 months late HMRC may issue a tax determination that you must pay immediately. Further penalties of 10% of outstanding tax apply at 6 and 12 months late."
       }
     },
     {
@@ -208,7 +208,7 @@
         <div class="result-card"><div class="result-label">Interest accrued</div><div class="result-value text-warning" id="res-int-amount">--</div></div>
         <div class="result-card result-card--highlight"><div class="result-label">Total now owed</div><div class="result-value" id="res-int-total">--</div></div>
       </div>
-      <p class="text-sm text-muted mt-12">The HMRC late payment interest rate is the Bank of England base rate plus 2.5%, currently <strong>7.25%</strong> per annum (base rate 4.75%). This rate is updated by HMRC when the base rate changes.</p>
+      <p class="text-sm text-muted mt-12">The HMRC late payment interest rate is the Bank of England base rate plus 4%, currently <strong>8%</strong> per annum (from 24 November 2026). HMRC changes it whenever the base rate changes. This estimate uses today's rate for the whole period.</p>
     </div>
   </div>
 
@@ -224,7 +224,7 @@
 <aside class="tool-sidebar">
   <div class="card card--compact">
     <div class="card-title">CT late payment rate</div>
-    <p class="text-sm text-muted">HMRC charges interest at the Bank of England base rate plus 2.5% on overdue corporation tax. The rate is currently 7.25% per annum. It is compounded daily and starts accruing from the day after the payment deadline.</p>
+    <p class="text-sm text-muted">HMRC charges interest at the Bank of England base rate plus 4% on overdue corporation tax. The rate is 8% per annum from 24 November 2026. It is simple interest, worked out daily, starting from the day after the payment deadline.</p>
   </div>
   <div class="card card--compact">
     <div class="card-title">Avoiding penalties</div>
@@ -257,10 +257,10 @@
             <div class="faq-answer"><p>Yes. Companies House will consider an appeal only if there was an exceptional circumstance beyond your control, such as a sudden serious illness, a fire destroying all records, or a postal failure. Administrative errors, pressure of work, or reliance on a third party are not accepted grounds. You must submit the appeal in writing after paying the penalty.</p></div>
           </div>          <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">What interest does HMRC charge on late corporation tax?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-            <div class="faq-answer"><p>HMRC charges late payment interest from the day after the payment due date (9 months and 1 day after the accounting period end for small companies) until the date you pay. The interest rate is the Bank of England base rate plus 2.5%. Interest accrues daily and is not deductible as a business expense.</p></div>
+            <div class="faq-answer"><p>HMRC charges late payment interest from the day after the payment due date (9 months and 1 day after the accounting period end for small companies) until the date you pay. The interest rate is the Bank of England base rate plus 4% (8% from 24 November 2026). Interest is simple, not compound, and accrues daily. For companies, late payment interest on corporation tax is treated as a non-trading loan relationship debit, so it can be deducted.</p></div>
           </div>          <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">Does filing a tax return late attract penalties as well?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-            <div class="faq-answer"><p>Yes. Filing a corporation tax return (CT600) late incurs a £100 penalty if up to 3 months late, rising to £200 if more than 3 months late. If the return is more than 6 months late HMRC may issue a tax determination that you must pay immediately. Further penalties of 10% of outstanding tax apply at 6 and 12 months late.</p></div>
+            <div class="faq-answer"><p>Yes. Filing a corporation tax return (CT600) late incurs a £200 penalty if up to 3 months late, rising to £400 if more than 3 months late, for returns due on or after 1 April 2026 (previously £100 and £200). If a return is late three times in a row, the penalties are £1,000 and £2,000. If the return is more than 6 months late HMRC may issue a tax determination that you must pay immediately. Further penalties of 10% of outstanding tax apply at 6 and 12 months late.</p></div>
           </div>          <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">Can late filing affect my company's credit rating?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
             <div class="faq-answer"><p>Yes. Overdue accounts filing triggers a public note on the Companies House register which is visible to credit reference agencies, lenders, and prospective clients. Persistent late filing can lower your company's credit score, making it harder to obtain trade credit, business loans, or favourable payment terms from suppliers.</p></div>
@@ -307,8 +307,8 @@ function calcInterest() {
   const amount = UI.numVal('ct-overdue', 0);
   const days   = UI.numVal('ct-days-late', 0);
   if (amount <= 0 || days <= 0) { alert('Please enter the overdue amount and number of days.'); return; }
-  // HMRC rate = BoE base + 2.5% = 4.75 + 2.5 = 7.25%
-  const annualRate = 7.25;
+  // HMRC rate = BoE base + 4% = 4.00 + 4 = 8.00% (from 24 November 2026)
+  const annualRate = 8.00;
   const interest = fmt.round2(amount * (annualRate / 100) / 365 * days);
   UI.setText('res-int-rate', annualRate + '% per annum');
   UI.setText('res-int-amount', fmt.currency(interest));

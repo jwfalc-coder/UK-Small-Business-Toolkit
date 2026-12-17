@@ -47,7 +47,7 @@
       "name": "When does MTD for Income Tax start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MTD for Income Tax Self Assessment applies from April 2026 for self-employed people and landlords with qualifying income over £50,000, and from April 2027 for those with income over £30,000. You will need to submit quarterly updates to HMRC through compatible software, plus a final declaration at the year end. The annual self assessment tax return will eventually be replaced."
+        "text": "MTD for Income Tax Self Assessment applies from April 2026 for self-employed people and landlords with qualifying income over £50,000, from April 2027 for those with income over £30,000, and from April 2028 for those with income over £20,000. Each threshold is tested on qualifying income two tax years earlier. You will need to submit quarterly updates to HMRC through compatible software, plus a final declaration at the year end. The annual self assessment tax return will eventually be replaced."
       }
     },
     {
@@ -244,9 +244,9 @@
                 <tbody>
                   <tr><td>April 2019</td><td>MTD for VAT: businesses above &#163;85,000 threshold</td><td><span class="badge badge--green">Live</span></td></tr>
                   <tr><td>April 2022</td><td>MTD for VAT: all VAT-registered businesses</td><td><span class="badge badge--green">Live</span></td></tr>
-                  <tr><td>April 2026</td><td>MTD for Income Tax: self-employed and landlords with income above &#163;50,000</td><td><span class="badge badge--amber">Coming</span></td></tr>
+                  <tr><td>April 2026</td><td>MTD for Income Tax: self-employed and landlords with income above &#163;50,000</td><td><span class="badge badge--green">Live</span></td></tr>
                   <tr><td>April 2027</td><td>MTD for Income Tax: income above &#163;30,000</td><td><span class="badge badge--amber">Coming</span></td></tr>
-                  <tr><td>April 2028</td><td>MTD for Income Tax: income above &#163;20,000 (proposed)</td><td><span class="badge badge--amber">Proposed</span></td></tr>
+                  <tr><td>April 2028</td><td>MTD for Income Tax: income above &#163;20,000</td><td><span class="badge badge--amber">Coming</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -323,7 +323,7 @@
             <div class="faq-answer"><p>If your business is VAT-registered, you are already subject to MTD for VAT regardless of your turnover. You must keep digital VAT records and submit returns using MTD-compatible software. You cannot use HMRC's online portal to file VAT returns manually. Non-compliance can result in penalties under the new points-based penalty regime.</p></div>
           </div>          <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">When does MTD for Income Tax start?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-            <div class="faq-answer"><p>MTD for Income Tax Self Assessment applies from April 2026 for self-employed people and landlords with qualifying income over £50,000, and from April 2027 for those with income over £30,000. You will need to submit quarterly updates to HMRC through compatible software, plus a final declaration at the year end. The annual self assessment tax return will eventually be replaced.</p></div>
+            <div class="faq-answer"><p>MTD for Income Tax Self Assessment applies from April 2026 for self-employed people and landlords with qualifying income over £50,000, from April 2027 for those with income over £30,000, and from April 2028 for those with income over £20,000. Each threshold is tested on qualifying income two tax years earlier. You will need to submit quarterly updates to HMRC through compatible software, plus a final declaration at the year end. The annual self assessment tax return will eventually be replaced.</p></div>
           </div>          <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">What software do I need for MTD?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
             <div class="faq-answer"><p>You must use HMRC-recognised MTD-compatible software to keep records and submit returns. Popular options include QuickBooks, Xero, Sage, FreeAgent, and KashFlow. Some bridging software can connect spreadsheets to HMRC's systems, which is acceptable for MTD for VAT. HMRC maintains a current list of approved software on its website.</p></div>
@@ -432,7 +432,7 @@
 
       const firstAffected = itsaResults.find(r => r.affected);
       if (!firstAffected) {
-        itsaHtml = '<div class="info-box info-box--success"><strong>Based on your income of ' + fmt.currency(income, 0) + ', you are not currently required to use MTD for Income Tax.</strong> The lowest income threshold that will be mandated is &#163;20,000 (proposed from April 2028). Monitor HMRC guidance as thresholds may change.</div>';
+        itsaHtml = '<div class="info-box info-box--success"><strong>Based on your income of ' + fmt.currency(income, 0) + ', you are not currently required to use MTD for Income Tax.</strong> The lowest income threshold that will be mandated is &#163;20,000 (from April 2028). Monitor HMRC guidance as thresholds may change.</div>';
       } else {
         itsaHtml = '<div class="info-box info-box--' + (firstAffected.label === 'April 2026' ? 'red' : 'amber') + '"><strong>MTD for Income Tax applies to your business from ' + firstAffected.from + '.</strong> Your combined income of ' + fmt.currency(income, 0) + ' exceeds the &#163;' + firstAffected.threshold.toLocaleString('en-GB') + ' threshold.</div>';
       }

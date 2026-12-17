@@ -1,18 +1,18 @@
 # UK Small Business Toolkit
 > Free tools and calculators for UK small business owners, sole traders, and limited company directors.
-> All figures use 2025/26 HMRC rates. Independently operated. Not financial or legal advice.
+> All figures use 2026/27 HMRC rates, last checked December 2026. Independently operated. Not financial or legal advice.
 
 ## About
-UK Small Business Toolkit provides 18 free tools across 5 categories covering tax, VAT, business structure, finance, payroll, and compliance. Every tool uses current UK rates and is self-contained — no login, no data collection, no paywalls.
+UK Small Business Toolkit provides 18 free tools across 5 categories covering tax, VAT, business structure, finance, payroll, and compliance. Every tool uses current UK rates and is self-contained: no login, no paywalls, and nothing you type is sent to a server.
 
 ## Tool Index
 
 ### Tax & Compliance
-- Corporation Tax Calculator UK 2025/26: /corporation-tax-calculator
+- Corporation Tax Calculator UK 2026/27: /corporation-tax-calculator
 - VAT Calculator UK: /vat-calculator
 - VAT Return Calculator: /vat-return-calculator
 - Flat Rate Scheme Calculator: /flat-rate-scheme-calculator
-- Capital Allowances Calculator 2025/26: /capital-allowances-calculator
+- Capital Allowances Calculator 2026/27: /capital-allowances-calculator
 
 ### Business Structure
 - Sole Trader vs Ltd Company Calculator: /sole-trader-vs-ltd
@@ -26,9 +26,9 @@ UK Small Business Toolkit provides 18 free tools across 5 categories covering ta
 - Director Loan Account Calculator: /director-loan-calculator
 
 ### Payroll & HR
-- Business Mileage Calculator UK 2025/26: /business-mileage-calculator
+- Business Mileage Calculator UK 2026/27: /business-mileage-calculator
 - Statutory Pay Calculator: /statutory-pay-calculator
-- National Living Wage Checker 2025/26: /national-living-wage-checker
+- National Living Wage Checker 2026/27: /national-living-wage-checker
 - MTD Checker: /mtd-checker
 
 ### Deadlines & Compliance

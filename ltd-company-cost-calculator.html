@@ -31,7 +31,7 @@
       "name": "What are the unavoidable costs of running a limited company?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The core unavoidable costs include the Companies House confirmation statement fee (£34 per year online), accountancy fees (typically £800 to £2,500 per year for a small company), and payroll software or bureau costs if you run PAYE. Employer NI applies if your salary exceeds £5,000 per year, and you will also need business insurance."
+        "text": "The core unavoidable costs include the Companies House confirmation statement fee (£50 per year online since 1 February 2026), accountancy fees (typically £800 to £2,500 per year for a small company), and payroll software or bureau costs if you run PAYE. Employer NI applies if your salary exceeds £5,000 per year, and you will also need business insurance."
       }
     },
     {
@@ -289,7 +289,7 @@
               </div>
               <div class="result-row">
                 <span class="result-label">Companies House confirmation statement</span>
-                <span class="result-value">&#163;34</span>
+                <span class="result-value">&#163;50</span>
               </div>
               <div class="result-row">
                 <span class="result-label">Companies House annual accounts filing</span>
@@ -335,7 +335,7 @@
           </div>
 
           <div class="disclaimer">
-            Employer NI rates from April 2025: 15% on earnings above £5,000 per employee per year. Companies House fees are current as of 2025. Accountancy fee defaults are national averages and will vary. Not financial or legal advice.
+            Employer NI for 2026/27: 15% on earnings above £5,000 per employee per year. Companies House fees are those in force from 1 February 2026. Accountancy fee defaults are national averages and will vary. Not financial or legal advice.
           </div>
         </div>
       </div>
@@ -344,7 +344,7 @@
         <!-- <div class="ad-slot ad-slot--sidebar"></div> -->
         <div class="card card--compact">
           <div class="card-title">Employer NI 2026/27</div>
-          <p class="text-sm text-muted">From April 2025, employer NI is charged at <strong>15%</strong> on earnings above <strong>&#163;5,000</strong> per employee per year (down from £9,100).</p>
+          <p class="text-sm text-muted">For 2026/27, employer NI is charged at <strong>15%</strong> on earnings above <strong>&#163;5,000</strong> per employee per year (down from £9,100).</p>
           <p class="text-sm text-muted mt-8">The Employment Allowance of <strong>&#163;10,500</strong> is available to eligible employers to offset their employer NI bill.</p>
         </div>
         <div class="card card--compact">
@@ -369,7 +369,7 @@
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">What are the unavoidable costs of running a limited company?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-            <div class="faq-answer"><p>The core unavoidable costs include the Companies House confirmation statement fee (£34 per year online), accountancy fees (typically £800 to £2,500 per year for a small company), and payroll software or bureau costs if you run PAYE. Employer NI applies if your salary exceeds £5,000 per year, and you will also need business insurance.</p></div>
+            <div class="faq-answer"><p>The core unavoidable costs include the Companies House confirmation statement fee (£50 per year online since 1 February 2026), accountancy fees (typically £800 to £2,500 per year for a small company), and payroll software or bureau costs if you run PAYE. Employer NI applies if your salary exceeds £5,000 per year, and you will also need business insurance.</p></div>
           </div>          <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">Do I need an accountant for a limited company?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
             <div class="faq-answer"><p>Legally you do not, but in practice almost all small limited companies use an accountant. A limited company must file statutory accounts prepared under UK GAAP or FRS 105 (micro-entity) accounting standards, submit a corporation tax return (CT600), and run PAYE for the director salary. Errors can result in penalties, so professional preparation is strongly recommended.</p></div>
@@ -429,7 +429,7 @@ function calculate() {
   const empNI = numEmp > 0 ? IT.employerNI(empSalary) * numEmp : 0;
   const totalNI = fmt.round2(dirNI + empNI);
 
-  const CH_CONFIRMATION = 34;
+  const CH_CONFIRMATION = 50; // online fee from 1 February 2026
   const CH_ACCOUNTS = 0;
 
   const total = fmt.round2(totalNI + CH_CONFIRMATION + CH_ACCOUNTS + accountancy + payroll + bank + regOffice + insurance + other);
