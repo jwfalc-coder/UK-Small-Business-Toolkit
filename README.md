@@ -187,7 +187,7 @@ Also check no "lorem ipsum", "TODO" or "YOURDOMAIN", load every changed page in 
 
 ### 17 December 2026: cookie banner and links to two calculators (PR #5)
 Why: a policy check found the cookie banner mentioned only Google Analytics, and the Profit Margin and Director Loan calculators were missing from the footer tool lists and most related pages.
-- Cookie banner wording: it said cookies were only for Google Analytics, although AdSense is on every page. It now says Accept covers Google Analytics, that ads come from Google AdSense and use advertising cookies, and that Google asks separately before showing personalised ads. All pages and the template.
+- Cookie banner wording: it said cookies were only for Google Analytics, although AdSense is on every page. It now says Accept covers Google Analytics, that ads come from Google AdSense and use advertising cookies, and that personalised ads are only shown if the visitor agrees to them (Google will not serve them to UK visitors without consent; its consent message still needs switching on in AdSense Privacy & messaging). All pages and the template.
 - Footer: "Director Loan" and "Profit Margin" added to the Tax & Finance column on every page that has one (footers still vary between pages).
 - Related tools: Director Loan Account Calculator added on Corporation Tax, Ltd Company Cost and Sole Trader vs Ltd. Profit Margin added on Corporation Tax and Invoice Generator (sidebar and Related tools cards). Break-Even, Statutory Pay and NLW Checker already linked them.
 - Checked locally at 1280px and 375px: no sideways scroll, no script errors.
