@@ -8,7 +8,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Business Mileage Calculator UK 2026/27 | SmallBusinessToolkit.uk</title>
-  <meta name="description" content="Calculate your HMRC approved mileage allowance for 2026/27. Cars, vans, motorcycles, and bicycles. Shows total claimable amount, tax relief at your.">
+  <meta name="description" content="Calculate your HMRC approved mileage allowance for 2026/27. Cars, vans, motorcycles, and bicycles. Shows total claimable amount, tax relief at your marginal rate.">
   <link rel="canonical" href="https://smallbusinesstoolkit.uk/business-mileage-calculator">
   <link rel="stylesheet" href="styles.css">
   <meta property="og:title" content="Business Mileage Calculator UK 2026/27 | UK Small Business Toolkit">
@@ -31,7 +31,7 @@
       "name": "What are the HMRC approved mileage rates for 2026/27?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For cars and vans the rate is 45p per mile for the first 10,000 business miles and 25p per mile thereafter. Motorcycles are 24p per mile and bicycles are 20p per mile. These rates apply whether you are a sole trader, employee, or limited company director."
+        "text": "For cars and vans the rate is 55p per mile for the first 10,000 business miles and 25p per mile thereafter. HMRC raised the first-band rate from 45p to 55p in June 2026, backdated to 6 April 2026. Motorcycles are 24p per mile and bicycles are 20p per mile. These rates apply whether you are a sole trader, employee, or limited company director."
       }
     },
     {
@@ -162,7 +162,7 @@
         <input type="number" id="miles" class="form-input" placeholder="8000" min="0">
       </div>
     </div>
-    <div id="rate-note" class="info-box info-box--info mb-16">Car/van: 45p per mile for the first 10,000 miles, then 25p per mile.</div>
+    <div id="rate-note" class="info-box info-box--info mb-16">Car/van: 55p per mile for the first 10,000 miles, then 25p per mile (2026/27 rates, backdated to 6 April 2026).</div>
     <div class="form-row">
       <div class="form-group">
         <label class="form-label" for="marginal-rate">Your marginal income tax rate</label>
@@ -203,12 +203,12 @@
       <div class="table-wrap"><table class="data-table">
         <thead><tr><th>Vehicle</th><th>First 10,000 miles</th><th>Over 10,000 miles</th></tr></thead>
         <tbody>
-          <tr><td>Car or van</td><td><strong>45p</strong></td><td><strong>25p</strong></td></tr>
+          <tr><td>Car or van</td><td><strong>55p</strong></td><td><strong>25p</strong></td></tr>
           <tr><td>Motorcycle</td><td><strong>24p</strong></td><td><strong>24p</strong></td></tr>
           <tr><td>Bicycle</td><td><strong>20p</strong></td><td><strong>20p</strong></td></tr>
         </tbody>
       </table></div>
-      <p class="text-sm text-muted mt-8">These are the approved mileage rates for 2026/27. The car/van rate has not changed since 2011. HMRC reviews rates annually; check HMRC EIM31205 for any updates.</p>
+      <p class="text-sm text-muted mt-8">These are the approved mileage rates for 2026/27. The car and van rate rose from 45p to 55p in June 2026, the first change since 2011, backdated to 6 April 2026. For Class 1 NI on employee mileage payments, 55p applies to all business miles in a car.</p>
     </div>
     <div id="vat-section" class="card mb-24 hidden">
       <div class="card-title">VAT reclaim on fuel</div>
@@ -248,7 +248,7 @@
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">What are the HMRC approved mileage rates for 2026/27?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-            <div class="faq-answer"><p>For cars and vans the rate is 45p per mile for the first 10,000 business miles and 25p per mile thereafter. Motorcycles are 24p per mile and bicycles are 20p per mile. These rates apply whether you are a sole trader, employee, or limited company director.</p></div>
+            <div class="faq-answer"><p>For cars and vans the rate is 55p per mile for the first 10,000 business miles and 25p per mile thereafter. HMRC raised the first-band rate from 45p to 55p in June 2026, backdated to 6 April 2026. Motorcycles are 24p per mile and bicycles are 20p per mile. These rates apply whether you are a sole trader, employee, or limited company director.</p></div>
           </div>          <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">Can I claim mileage if I use my personal car for business?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
             <div class="faq-answer"><p>Yes. You can claim HMRC's approved mileage allowance payments (AMAP) when using your own vehicle for business journeys. As a sole trader or self-employed person you claim this as a business expense. As an employee your employer can pay you up to these rates tax-free, or you can claim tax relief on any shortfall via self assessment.</p></div>
@@ -287,7 +287,7 @@
 function updateRateNote() {
   const v = document.getElementById('vehicle').value;
   const notes = {
-    car: 'Car or van: 45p per mile for the first 10,000 miles, then 25p per mile.',
+    car: 'Car or van: 55p per mile for the first 10,000 miles, then 25p per mile.',
     motorcycle: 'Motorcycle: 24p per mile (flat rate, no threshold).',
     bicycle: 'Bicycle: 20p per mile (flat rate, no threshold).'
   };
@@ -327,7 +327,7 @@ function calculate() {
   if (vatReg && vehicle === 'car') {
     const vatEl = document.getElementById('vat-section');
     document.getElementById('vat-detail').innerHTML =
-      '<p class="text-sm text-muted">If you are VAT-registered and use your own car for business, you can reclaim VAT on the fuel portion of the mileage allowance using HMRC advisory fuel rates (not the full 45p/25p rate). The amount depends on your car engine size and the current advisory fuel rate. Check the latest advisory fuel rates on the HMRC website before claiming.</p>' +
+      '<p class="text-sm text-muted">If you are VAT-registered and use your own car for business, you can reclaim VAT on the fuel portion of the mileage allowance using HMRC advisory fuel rates (not the full 55p/25p rate). The amount depends on your car engine size and the current advisory fuel rate. Check the latest advisory fuel rates on the HMRC website before claiming.</p>' +
       '<p class="text-sm text-muted mt-8">You cannot reclaim VAT on the full mileage allowance, only on the fuel element. Keep a detailed mileage log as evidence for any VAT reclaim.</p>';
     UI.show('vat-section');
   } else {

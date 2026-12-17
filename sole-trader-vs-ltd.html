@@ -32,7 +32,7 @@
       "name": "At what profit level does a limited company become more tax-efficient?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The crossover point depends on your circumstances, but for most people extracting all profits as salary plus dividends, incorporation starts to save tax at profits above roughly £30,000 to £35,000 per year. The saving arises from paying corporation tax at 19% rather than income tax at 40%, combined with taking dividends taxed at 10.75% rather than income taxed at 40%."
+        "text": "It depends on how much profit you take out. With 2026/27 rates (15% employer NI above £5,000, dividend tax at 10.75% and 35.75%, and Class 4 NI at 6%), taking every pound of profit out as salary and dividends often leaves you with a similar or slightly lower take-home than trading as a sole trader. A limited company tends to come out ahead when you leave some profit in the company, make employer pension contributions, or need limited liability. Enter your own figures to see the comparison."
       }
     },
     {
@@ -64,7 +64,7 @@
       "name": "Do I need to pay myself a salary as a limited company director?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, there is no legal requirement to pay yourself a salary. However, most directors pay themselves a small salary up to the NI secondary threshold (£5,000 from April 2025) to maintain qualifying years for state pension without triggering employer NI. The remaining profits are then drawn as dividends, which are not subject to NI."
+        "text": "No, there is no legal requirement to pay yourself a salary. However, many directors pay themselves a salary of at least the lower earnings limit (£6,708 for 2026/27) so the year counts towards their State Pension. Common choices are £12,570 (the personal allowance, with some employer NI to pay) or £5,000 (no employer NI, but below the lower earnings limit). The right level depends on whether the company can claim the Employment Allowance. The remaining profits are then drawn as dividends, which are not subject to NI."
       }
     }
   ]
@@ -153,10 +153,10 @@
         <span class="breadcrumb-current">Sole Trader vs Ltd Company</span>
       </nav>
       <h1>Sole Trader vs Ltd Company Calculator 2026/27</h1>
-      <p>Side-by-side net take-home comparison. Find your break-even profit point where incorporation becomes tax-beneficial.</p>
+      <p>Side-by-side net take-home comparison. See whether incorporating would leave you better or worse off at your profit level.</p>
       <div class="hero-meta">
         <span class="hero-badge">Company Tax &amp; Finance</span>
-        <span class="hero-badge slate">April 2025 employer NI rates</span>
+        <span class="hero-badge slate">2026/27 rates</span>
       </div>
     </div>
   </div>
@@ -182,7 +182,7 @@
               <input type="number" id="ltd-overhead" value="1800" min="0" oninput="calculate()">
             </div>
           </div>
-          <p class="text-sm text-muted">Uses optimal director salary of &#163;12,570 (primary threshold, nil employer NI at this level pre-April 2025 basis; note April 2025 changes shown). Remainder taken as dividends.</p>
+          <p class="text-sm text-muted">Assumes a director salary of &#163;12,570 (the personal allowance), with employer NI at 15% on the part above &#163;5,000. All remaining profit is taken as dividends.</p>
         </div>
 
         <div id="results-section" class="hidden mt-24">
@@ -219,11 +219,11 @@
           <div class="card">
             <div class="chart-title">Net take-home comparison across profit levels</div>
             <div class="chart-wrap"><canvas id="compare-chart"></canvas></div>
-            <p class="text-sm text-muted mt-12">The crossover point marks the profit at which limited company operation produces a higher net take-home. This assumes &#163;1,800 ltd overhead per year.</p>
+            <p class="text-sm text-muted mt-12">Where the lines cross, the limited company gives a higher net take-home. If they do not cross, full extraction does not beat sole trading at these profit levels. Uses the overhead you entered above.</p>
           </div>
 
           <div class="disclaimer">
-            This comparison uses a simplified optimal strategy: director salary at the personal allowance (&#163;12,570), with remaining profit extracted as dividends after corporation tax. Employer NI from April 2025 at 15% on earnings above &#163;5,000. Does not account for pension contributions, other benefits, or the Employment Allowance. Not financial or legal advice.
+            This comparison uses a simplified optimal strategy: director salary at the personal allowance (&#163;12,570), with remaining profit extracted as dividends after corporation tax. Employer NI at 15% on earnings above &#163;5,000. Does not account for pension contributions, other benefits, or the Employment Allowance. Not financial or legal advice.
           </div>
         </div>
       </div>
@@ -239,8 +239,8 @@
               <tr><td>Dividend allowance</td><td class="bold">&#163;500</td></tr>
               <tr><td>Basic dividend rate</td><td class="bold">10.75%</td></tr>
               <tr><td>Higher dividend rate</td><td class="bold">35.75%</td></tr>
-              <tr><td>Class 4 NI (lower)</td><td class="bold">9%</td></tr>
-              <tr><td>Employer NI rate</td><td class="bold">15% (Apr 2025)</td></tr>
+              <tr><td>Class 4 NI (main rate)</td><td class="bold">6%</td></tr>
+              <tr><td>Employer NI rate</td><td class="bold">15%</td></tr>
               <tr><td>Employer NI threshold</td><td class="bold">&#163;5,000/year</td></tr>
             </tbody>
           </table>
@@ -267,7 +267,7 @@
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">At what profit level does a limited company become more tax-efficient?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-            <div class="faq-answer"><p>The crossover point depends on your circumstances, but for most people extracting all profits as salary plus dividends, incorporation starts to save tax at profits above roughly £30,000 to £35,000 per year. The saving arises from paying corporation tax at 19% rather than income tax at 40%, combined with taking dividends taxed at 10.75% rather than income taxed at 40%.</p></div>
+            <div class="faq-answer"><p>It depends on how much profit you take out. With 2026/27 rates (15% employer NI above £5,000, dividend tax at 10.75% and 35.75%, and Class 4 NI at 6%), taking every pound of profit out as salary and dividends often leaves you with a similar or slightly lower take-home than trading as a sole trader. A limited company tends to come out ahead when you leave some profit in the company, make employer pension contributions, or need limited liability. Enter your own figures to see the comparison.</p></div>
           </div>          <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">Does a limited company protect my personal assets?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
             <div class="faq-answer"><p>Yes, subject to limits. A limited company is a separate legal entity and your personal liability is limited to any unpaid share capital (usually £1). If the company cannot pay its debts, creditors generally cannot pursue your personal assets. However, this protection can be lost if you give personal guarantees on business debts, trade while insolvent, or engage in wrongful trading.</p></div>
@@ -279,7 +279,7 @@
             <div class="faq-answer"><p>Yes, though you should notify clients and update contracts, invoices, and bank details. Existing contracts may need novating to the new company. If you are VAT-registered as a sole trader you will need to register the limited company separately. There can also be capital gains tax implications if you transfer assets, so it is worth taking advice before transferring valuable intellectual property or equipment.</p></div>
           </div>          <div class="faq-item">
             <button class="faq-question" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('faq-open')">Do I need to pay myself a salary as a limited company director?<span class="faq-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-            <div class="faq-answer"><p>No, there is no legal requirement to pay yourself a salary. However, most directors pay themselves a small salary up to the NI secondary threshold (£5,000 from April 2025) to maintain qualifying years for state pension without triggering employer NI. The remaining profits are then drawn as dividends, which are not subject to NI.</p></div>
+            <div class="faq-answer"><p>No, there is no legal requirement to pay yourself a salary. However, many directors pay themselves a salary of at least the lower earnings limit (£6,708 for 2026/27) so the year counts towards their State Pension. Common choices are £12,570 (the personal allowance, with some employer NI to pay) or £5,000 (no employer NI, but below the lower earnings limit). The right level depends on whether the company can claim the Employment Allowance. The remaining profits are then drawn as dividends, which are not subject to NI.</p></div>
           </div>
         </div>
       </div>
@@ -372,7 +372,7 @@ function renderChart(overhead) {
       plugins: { legend: { position: 'top', labels: { font: { size: 12 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 }) } } },
       scales: {
         x: { ticks: { maxTicksLimit: 8, font: { size: 11 }, color: '#64748b' }, grid: { color: 'rgba(0,0,0,0.05)' } },
-        y: { ticks: { callback: v => '&#163;' + (v/1000).toFixed(0) + 'k', font: { size: 11 }, color: '#64748b' }, grid: { color: 'rgba(0,0,0,0.05)' } }
+        y: { ticks: { callback: v => '£' + (v/1000).toFixed(0) + 'k', font: { size: 11 }, color: '#64748b' }, grid: { color: 'rgba(0,0,0,0.05)' } }
       }
     }
   });
