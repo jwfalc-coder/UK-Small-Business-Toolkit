@@ -370,17 +370,12 @@
     list.innerHTML = html;
 
     // Export text
-    let exportLines = 'Companies House & HMRC Deadlines
-';
-    exportLines += 'Incorporated: ' + incDate.toLocaleDateString('en-GB') + '
-';
-    exportLines += 'Year-end: ' + yeDate.toLocaleDateString('en-GB') + '
-
-';
+    let exportLines = 'Companies House & HMRC Deadlines\n';
+    exportLines += 'Incorporated: ' + incDate.toLocaleDateString('en-GB') + '\n';
+    exportLines += 'Year-end: ' + yeDate.toLocaleDateString('en-GB') + '\n\n';
     deadlines.forEach(d => {
       const status = d.daysUntil < 0 ? 'OVERDUE' : d.daysUntil <= 30 ? 'URGENT' : 'OK';
-      exportLines += '[' + status + '] ' + d.name + ': ' + d.dateStr + ' (' + d.note + ')
-';
+      exportLines += '[' + status + '] ' + d.name + ': ' + d.dateStr + ' (' + d.note + ')\n';
     });
     document.getElementById('export-text').value = exportLines;
 
