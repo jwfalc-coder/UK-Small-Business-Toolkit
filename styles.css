@@ -1598,3 +1598,212 @@ textarea {
   .faq-answer { padding: 0 18px 16px; }
   .faq-section { padding: 48px 0; }
 }
+
+/* ============================================================
+   SHARED TOOL PAGE CLASSES
+   Used by the newer tool pages (VAT, invoice, mileage and others)
+   ============================================================ */
+.form-hint { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; line-height: 1.45; }
+.form-row > .form-group { min-width: 0; }
+
+.radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  margin: 0 8px 8px 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.radio-label input { accent-color: var(--accent); margin: 0; }
+
+/* Result cards */
+.results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.results-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.results-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.results-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.result-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  min-width: 0;
+}
+.result-card .result-label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
+.result-card .result-value { display: block; text-align: left; font-size: 1.15rem; overflow-wrap: anywhere; }
+.result-card--highlight { background: var(--accent-light); border-color: var(--accent-border); }
+.result-card--highlight .result-value { color: var(--accent-hover); }
+.result-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+/* Calculation breakdowns */
+.calc-breakdown { border: 1px solid var(--border); border-radius: var(--r-md); padding: 4px 16px; background: var(--bg-white); }
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.calc-row:last-child { border-bottom: none; }
+.calc-row > span:last-child { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); text-align: right; white-space: nowrap; }
+.calc-row--sub { padding-left: 14px; font-size: 0.82rem; color: var(--text-muted); }
+.calc-row--total { border-top: 2px solid var(--border); border-bottom: none; padding-top: 12px; margin-top: 2px; font-weight: 700; color: var(--text-primary); }
+.calc-row--total > span:last-child { color: var(--accent-hover); font-size: 1.05rem; }
+.text-warning, .calc-row.text-warning > span:last-child { color: var(--accent-hover); }
+.text-amber { color: var(--accent-hover); }
+
+/* Info boxes */
+.info-box {
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  color: var(--text-secondary);
+}
+.info-box--success { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+.info-box--warning { background: var(--warning-bg); border-color: var(--warning-border); color: var(--accent-hover); }
+.info-box--red { background: var(--error-bg); border-color: var(--error-border); color: var(--error); }
+
+.content-list { padding-left: 1.25rem; list-style: disc; }
+.content-list li { margin-bottom: 8px; line-height: 1.6; }
+
+.mb-4  { margin-bottom: 4px; }
+.mb-12 { margin-bottom: 12px; }
+.ml-8  { margin-left: 8px; }
+
+/* Sidebar links */
+.sidebar-link {
+  display: block;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.sidebar-link:last-child { border-bottom: none; padding-bottom: 0; }
+.sidebar-link:hover { color: var(--accent-hover); text-decoration: none; }
+
+/* Related tools cards with icons */
+.related-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--accent-muted);
+  color: var(--accent-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.related-icon svg { width: 20px; height: 20px; }
+.related-title { font-family: var(--font-head); font-size: 0.9rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.related-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+
+/* Invoice generator line items */
+#line-items-table { min-width: 600px; }
+#line-items-table td { vertical-align: middle; padding: 8px 6px; }
+.form-input--sm, .form-select--sm { padding: 7px 9px; font-size: 0.85rem; }
+.form-select--sm { padding-right: 28px; background-position: right 8px center; }
+.btn-icon {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg-white);
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 1;
+}
+.btn-icon:hover { color: var(--error); border-color: var(--error-border); }
+
+/* Companies House deadline list */
+.deadline-list { display: flex; flex-direction: column; gap: 10px; }
+.deadline-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-white);
+}
+.deadline-item--green { border-left-color: var(--success); }
+.deadline-item--amber { border-left-color: var(--warning); }
+.deadline-item--red   { border-left-color: var(--error); }
+.deadline-item-inner { min-width: 0; }
+.deadline-name { font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.deadline-right { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.deadline-date { font-family: var(--font-mono); font-weight: 600; font-size: 0.875rem; color: var(--text-primary); }
+
+@media (max-width: 640px) {
+  .results-grid--3, .results-grid--4 { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .deadline-item { flex-direction: column; }
+  .deadline-right { align-items: flex-start; text-align: left; }
+}
+@media (max-width: 400px) {
+  .results-grid--2, .results-grid--3, .results-grid--4 { grid-template-columns: 1fr; }
+}
+
+/* Tables that turn into stacked cards on phones */
+@media (max-width: 640px) {
+  .data-table--stack thead { display: none; }
+  .data-table--stack, .data-table--stack tbody, .data-table--stack tr, .data-table--stack td { display: block; width: 100%; }
+  .data-table--stack tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .data-table--stack tr:last-child { border-bottom: none; }
+  .data-table--stack td { border-bottom: none; padding: 4px 0; }
+  .data-table--stack td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .data-table--stack tr:hover td { background: none; }
+}
+
+.calc-row:has(+ .calc-row--total) { border-bottom: none; }
+#line-items-table td.line-total { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+
+/* Invoice line items stack into a compact form on phones */
+@media (max-width: 640px) {
+  #line-items-table { min-width: 0; }
+  #line-items-table thead { display: none; }
+  #line-items-table, #line-items-table tbody { display: block; width: 100%; }
+  #line-items-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  #line-items-table tr:hover td { background: none; }
+  #line-items-table td { display: block; padding: 0; border: none; }
+  #line-items-table td[data-label="Description"] { grid-column: 1 / -1; }
+  #line-items-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  #line-items-table td.line-total { grid-column: 1 / 3; align-self: center; }
+  #line-items-table td.line-remove { align-self: end; justify-self: end; }
+}
