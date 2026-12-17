@@ -127,6 +127,7 @@
 })();
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5601434022793924" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/favicon.png">
 </head>
 <body>
 <header class="site-header">
@@ -529,12 +530,12 @@
       const lineTotal = item.qty * item.price * (1 + item.vat / 100);
       const row = document.createElement('tr');
       row.innerHTML =
-        '<td><input type="text" class="form-input form-input--sm" value="' + escHtml(item.desc) + '" placeholder="Service description" oninput="updateLine(' + i + ', \'desc\', this.value)"></td>' +
-        '<td><input type="number" class="form-input form-input--sm" value="' + item.qty + '" min="0" step="0.01" oninput="updateLine(' + i + ', \'qty\', parseFloat(this.value)||0)"></td>' +
-        '<td><input type="number" class="form-input form-input--sm" value="' + item.price + '" min="0" step="0.01" oninput="updateLine(' + i + ', \'price\', parseFloat(this.value)||0)"></td>' +
-        '<td><select class="form-select form-select--sm" onchange="updateLine(' + i + ', \'vat\', parseFloat(this.value))"><option value="20"' + (item.vat===20?' selected':'') + '>20%</option><option value="5"' + (item.vat===5?' selected':'') + '>5%</option><option value="0"' + (item.vat===0?' selected':'') + '>0%</option></select></td>' +
-        '<td>&#163;' + lineTotal.toFixed(2) + '</td>' +
-        '<td><button class="btn-icon" onclick="removeLine(' + i + ')" title="Remove">&#10005;</button></td>';
+        '<td data-label="Description"><input type="text" class="form-input form-input--sm" aria-label="Description" value="' + escHtml(item.desc) + '" placeholder="Service description" oninput="updateLine(' + i + ', \'desc\', this.value)"></td>' +
+        '<td data-label="Qty"><input type="number" class="form-input form-input--sm" aria-label="Quantity" value="' + item.qty + '" min="0" step="0.01" oninput="updateLine(' + i + ', \'qty\', parseFloat(this.value)||0)"></td>' +
+        '<td data-label="Price (£)"><input type="number" class="form-input form-input--sm" aria-label="Unit price" value="' + item.price + '" min="0" step="0.01" oninput="updateLine(' + i + ', \'price\', parseFloat(this.value)||0)"></td>' +
+        '<td data-label="VAT %"><select class="form-select form-select--sm" aria-label="VAT rate" onchange="updateLine(' + i + ', \'vat\', parseFloat(this.value))"><option value="20"' + (item.vat===20?' selected':'') + '>20%</option><option value="5"' + (item.vat===5?' selected':'') + '>5%</option><option value="0"' + (item.vat===0?' selected':'') + '>0%</option></select></td>' +
+        '<td data-label="Total" class="line-total">&#163;' + lineTotal.toFixed(2) + '</td>' +
+        '<td class="line-remove"><button class="btn-icon" onclick="removeLine(' + i + ')" title="Remove" aria-label="Remove line">&#10005;</button></td>';
       tbody.appendChild(row);
     });
     updateTotals();
@@ -542,6 +543,10 @@
 
   function updateLine(idx, field, value) {
     lineItems[idx][field] = value;
+    const it = lineItems[idx];
+    const cell = document.querySelectorAll('#line-items-body tr')[idx];
+    const totalCell = cell && cell.querySelector('.line-total');
+    if (totalCell) totalCell.textContent = '\u00a3' + (it.qty * it.price * (1 + it.vat / 100)).toFixed(2);
     updateTotals();
   }
 
