@@ -1,4 +1,4 @@
-/* UK Small Business Toolkit — Shared Utilities
+/* UK Small Business Toolkit: shared utilities
    UK business tax helpers: corporation tax, mileage, statutory pay, NLW, VAT
 */
 
@@ -7,14 +7,14 @@
    ============================================================ */
 const fmt = {
   currency: (n, dp = 2) => {
-    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n === null || n === undefined || isNaN(n)) return '--';
     return '£' + Math.abs(n).toLocaleString('en-GB', {
       minimumFractionDigits: dp,
       maximumFractionDigits: dp
     });
   },
   currencySign: (n, dp = 2) => {
-    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n === null || n === undefined || isNaN(n)) return '--';
     const sign = n < 0 ? '-' : '';
     return sign + '£' + Math.abs(n).toLocaleString('en-GB', {
       minimumFractionDigits: dp,
@@ -22,11 +22,11 @@ const fmt = {
     });
   },
   pct: (n, dp = 1) => {
-    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n === null || n === undefined || isNaN(n)) return '--';
     return n.toFixed(dp) + '%';
   },
   number: (n, dp = 0) => {
-    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (n === null || n === undefined || isNaN(n)) return '--';
     return n.toLocaleString('en-GB', {
       minimumFractionDigits: dp,
       maximumFractionDigits: dp
@@ -103,10 +103,10 @@ const CT = {
 };
 
 /* ============================================================
-   INCOME TAX + NATIONAL INSURANCE (2024/25)
+   INCOME TAX + NATIONAL INSURANCE (2026/27, rUK rates)
    ============================================================ */
 const IT = {
-  PERSONAL_ALLOWANCE: 20000,  // Note: tapers above £100k
+  PERSONAL_ALLOWANCE: 12570,  // Note: tapers above £100k
   BASIC_RATE_BAND: 37700,     // £12,571 - £50,270
   HIGHER_RATE_BAND: 87440,    // £50,271 - £125,140
   BASIC_RATE: 0.20,
@@ -116,7 +116,7 @@ const IT = {
   // Class 4 NI (self-employed)
   NI4_LOWER: 12570,
   NI4_UPPER: 50270,
-  NI4_LOWER_RATE: 0.09,
+  NI4_LOWER_RATE: 0.06,     // 6% from April 2024
   NI4_UPPER_RATE: 0.02,
 
   // Class 2 NI (self-employed) - abolished April 2024
@@ -126,7 +126,7 @@ const IT = {
   NI1_LOWER_RATE: 0.08,    // 8% from Jan 2024
   NI1_UPPER_RATE: 0.02,
 
-  // Employer NI (from April 2025)
+  // Employer NI (from April 2025, unchanged 2026/27)
   EMPLOYER_NI_THRESHOLD: 5000,   // reduced from £9,100
   EMPLOYER_NI_RATE: 0.15,        // increased from 13.8%
 
@@ -136,9 +136,7 @@ const IT = {
   calculateIT(income) {
     if (income <= 0) return { tax: 0, effectiveRate: 0 };
 
-    const pa = income > 125140 ? 0 :
-               income > 100000 ? 20000 - Math.floor((income - 100000) / 2) :
-               20000;
+    const pa = IT.personalAllowance(income);
 
     const taxable = Math.max(0, income - pa);
     let tax = 0;
@@ -159,6 +157,14 @@ const IT = {
   },
 
   /**
+   * Personal allowance after the £100k taper.
+   */
+  personalAllowance(income) {
+    if (income <= 100000) return IT.PERSONAL_ALLOWANCE;
+    return Math.max(0, IT.PERSONAL_ALLOWANCE - Math.floor((income - 100000) / 2));
+  },
+
+  /**
    * Calculate Class 4 NI for sole trader.
    */
   calculateNI4(profit) {
@@ -169,7 +175,7 @@ const IT = {
   },
 
   /**
-   * Employer NI cost on a salary (April 2025 rates).
+   * Employer NI cost on a salary (2026/27 rates).
    */
   employerNI(salary) {
     if (salary <= IT.EMPLOYER_NI_THRESHOLD) return 0;
@@ -203,7 +209,7 @@ const StructureCalc = {
    * Assumes director takes £12,570 salary (PT threshold, no employer NI) + remainder as dividends.
    */
   limitedCompany(profit, salary = 12570) {
-    // Employer NI on salary above £5k (April 2025)
+    // Employer NI on salary above £5k
     const empNI = IT.employerNI(salary);
     const profitAfterSalary = profit - salary - empNI;
 
@@ -211,23 +217,29 @@ const StructureCalc = {
     const ctResult = CT.calculate(Math.max(0, profitAfterSalary));
     const profitAfterCT = profitAfterSalary - ctResult.tax;
 
-    // Dividend tax (2024/25: £500 allowance, then 10.75%/35.75%/39.35%)
+    // Dividend tax (2026/27: £500 allowance, then 10.75% / 35.75% / 39.35%)
     const divAllowance = 500;
     const dividends = profitAfterCT;
     const itOnSalary = IT.calculateIT(salary).tax;
 
     // Combined income for div tax banding
     const totalIncome = salary + dividends;
-    const pa = 20000;
-    const taxableDiv = Math.max(0, dividends - divAllowance);
-    // Basic rate band remaining after salary
-    const basicRemaining = Math.max(0, pa + 37700 - salary);
-    let divTax = 0;
-    if (taxableDiv > 0) {
-      const basicDiv = Math.min(taxableDiv, basicRemaining);
-      const higherDiv = Math.max(0, taxableDiv - basicRemaining);
-      divTax = basicDiv * 0.0875 + higherDiv * 0.3375;
-    }
+    // Personal allowance left after salary, then the basic and higher bands.
+    // The £500 allowance still uses up band space, so it is applied last.
+    const pa = IT.personalAllowance(totalIncome);
+    const paLeft = Math.max(0, pa - salary);
+    const divAfterPA = Math.max(0, dividends - paLeft);
+    const basicLeft = Math.max(0, IT.BASIC_RATE_BAND - Math.max(0, salary - pa));
+    const higherLimit = IT.BASIC_RATE_BAND + IT.HIGHER_RATE_BAND;
+    const higherLeft = Math.max(0, higherLimit - Math.max(0, salary - pa) - basicLeft);
+    let basicDiv = Math.min(divAfterPA, basicLeft);
+    let higherDiv = Math.min(divAfterPA - basicDiv, higherLeft);
+    let addlDiv = Math.max(0, divAfterPA - basicDiv - higherDiv);
+    // Allowance taxed at 0% within whichever band it falls (lowest first)
+    let allowance = divAllowance;
+    const useA = (amt) => { const u = Math.min(amt, allowance); allowance -= u; return amt - u; };
+    basicDiv = useA(basicDiv); higherDiv = useA(higherDiv); addlDiv = useA(addlDiv);
+    const divTax = basicDiv * 0.1075 + higherDiv * 0.3575 + addlDiv * 0.3935;
 
     const totalTax = ctResult.tax + empNI + itOnSalary + fmt.round2(divTax);
     const netTakeHome = fmt.round2(profit - totalTax);
@@ -261,12 +273,12 @@ const StructureCalc = {
 };
 
 /* ============================================================
-   MILEAGE (HMRC approved rates 2024/25)
+   MILEAGE (HMRC approved rates 2026/27; car and van 55p from 6 April 2026)
    ============================================================ */
 const Mileage = {
   RATES: {
-    car:        { first: 0.45, additional: 0.25, threshold: 10000 },
-    van:        { first: 0.45, additional: 0.25, threshold: 10000 },
+    car:        { first: 0.55, additional: 0.25, threshold: 10000 },
+    van:        { first: 0.55, additional: 0.25, threshold: 10000 },
     motorcycle: { first: 0.24, additional: 0.24, threshold: Infinity },
     bicycle:    { first: 0.20, additional: 0.20, threshold: Infinity },
   },
@@ -320,7 +332,7 @@ const VAT = {
 
   /**
    * Flat Rate Scheme percentages by sector.
-   * Source: HMRC. Updated for 2024/25.
+   * Source: HMRC VAT Notice 733 (rates unchanged since 2017). Checked December 2026.
    */
   FRS_RATES: {
     'Accountancy or book-keeping': 14.5,
@@ -366,7 +378,7 @@ const VAT = {
     'Real estate activity not listed elsewhere': 14,
     'Repairing personal or household goods': 10,
     'Repairing vehicles': 8.5,
-    'Retailing food, confectionery, tobacco, newspapers or children's clothing': 4,
+    "Retailing food, confectionery, tobacco, newspapers or children's clothing": 4,
     'Retailing pharmaceuticals, medical goods, cosmetics or toiletries': 8,
     'Retailing not listed elsewhere': 7.5,
     'Retailing vehicles or fuel': 6.5,
@@ -401,36 +413,44 @@ const VAT = {
 };
 
 /* ============================================================
-   STATUTORY PAY RATES (2024/25)
+   STATUTORY PAY RATES (2026/27)
    ============================================================ */
 const StatutoryPay = {
   SSP_RATE: 123.25,          // per week (from 6 April 2026)
-  SSP_WAITING_DAYS: 3,
+  SSP_WAITING_DAYS: 0,       // waiting days abolished from 6 April 2026
+  SSP_AWE_CAP: 0.80,         // SSP is the lower of the flat rate or 80% of AWE
   SSP_QUALIFYING_DAYS: 7,    // minimum average working week qualifier
   SSP_MAX_WEEKS: 28,
-  SSP_MIN_EARNINGS: 123,     // Lower earnings limit per week
 
   SMP_RATE_HIGHER: 0.90,     // first 6 weeks: 90% of AWE
-  SMP_RATE_LOWER: 184.03,    // remaining 33 weeks: statutory rate or 90% AWE (whichever lower)
+  SMP_RATE_LOWER: 194.32,    // remaining 33 weeks: statutory rate or 90% AWE (whichever lower)
   SMP_DURATION_HIGH: 6,
   SMP_DURATION_TOTAL: 39,
 
-  SPP_RATE: 184.03,          // per week (or 90% AWE if lower)
+  SPP_RATE: 194.32,          // per week (or 90% AWE if lower)
   SPP_DURATION: 2,
+
+  RECLAIM_SMALL: 1.09,       // Small Employers' Relief (Class 1 NI of £45,000 or less)
+  RECLAIM_STANDARD: 0.92,
 
   /**
    * Calculate SSP.
-   * qualifyingDays = days off minus waiting days (3).
+   * From 6 April 2026 there are no waiting days and the weekly amount is
+   * the lower of the flat rate or 80% of average weekly earnings.
    */
-  calculateSSP(totalDaysOff, daysPerWeek = 5) {
+  calculateSSP(totalDaysOff, daysPerWeek = 5, weeklyAWE = 0) {
     const waitingDays = StatutoryPay.SSP_WAITING_DAYS;
     const qualifyingDays = Math.max(0, totalDaysOff - waitingDays);
-    const sspPerDay = StatutoryPay.SSP_RATE / daysPerWeek;
+    const weekly = weeklyAWE > 0
+      ? Math.min(StatutoryPay.SSP_RATE, weeklyAWE * StatutoryPay.SSP_AWE_CAP)
+      : StatutoryPay.SSP_RATE;
+    const sspPerDay = weekly / daysPerWeek;
     return {
       qualifyingDays,
       sspPerDay: fmt.round2(sspPerDay),
       totalSSP: fmt.round2(qualifyingDays * sspPerDay),
-      note: qualifyingDays <= 0 ? 'No SSP payable (within waiting period)' : null
+      weeklyRate: fmt.round2(weekly),
+      note: qualifyingDays <= 0 ? 'No SSP payable' : null
     };
   },
 
@@ -448,13 +468,13 @@ const StatutoryPay = {
       lowerPeriodWeekly: fmt.round2(lowerWeekly),
       lowerPeriodTotal: fmt.round2(lower),
       total,
-      employerReclaim: fmt.round2(total * 1.03) // 103% for small employers
+      employerReclaim: fmt.round2(total * StatutoryPay.RECLAIM_SMALL) // 109% for small employers
     };
   }
 };
 
 /* ============================================================
-   NATIONAL LIVING / MINIMUM WAGE (April 2025)
+   NATIONAL LIVING / MINIMUM WAGE (from 1 April 2026)
    ============================================================ */
 const NMW = {
   RATES: [
@@ -613,7 +633,7 @@ const LFP = {
    ============================================================ */
 const CapAllowances = {
   AIA_LIMIT: 1000000,          // Annual Investment Allowance
-  WDA_MAIN: 0.18,              // Writing Down Allowance main pool
+  WDA_MAIN: 0.14,              // Main pool WDA: 14% from April 2026 (was 18%)
   WDA_SPECIAL: 0.06,           // Writing Down Allowance special rate pool
 
   ASSET_TYPES: {

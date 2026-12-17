@@ -1,4 +1,4 @@
-# UK Small Business Toolkit — Claude Code Handover Document
+# UK Small Business Toolkit: Claude Code Handover Document
 
 > **For Claude Code sessions:** Read this document fully before touching any file. All conventions, decisions and pending tasks are documented here. Do not deviate from established patterns without updating this file.
 
@@ -26,6 +26,16 @@ UK Small Business Toolkit is a free platform of 18 tools for UK limited company 
 - Email routing: hello@smallbusinesstoolkit.uk -> personal inbox via Cloudflare
 - AdSense: NOT YET APPLIED -- pending ClearCost approval first
 - Search Console: submit sitemap https://smallbusinesstoolkit.uk/sitemap.xml once property verified
+
+---
+
+## 2a. December 2026 update
+
+- URLs: Cloudflare Pages serves every page without `.html` and redirects the `.html` form. Canonicals, `og:url`, JSON-LD, sitemap.xml, llms.txt and all internal links now use the extensionless form (`/vat-calculator`, homepage `/`). Keep new pages the same way.
+- utils.js had a syntax error from launch (an unescaped apostrophe), so no calculator worked until this fix. Run `node --check utils.js` before committing.
+- All rates checked against GOV.UK for 2026/27 in December 2026 (mileage 55p, Class 4 6%, dividend 10.75% / 35.75%, SSP from day one, SMP 194.32, WDA 14%, CH fees from 1 Feb 2026, s455 35.75%, HMRC interest base plus 4%).
+- Emoji icons replaced with inline SVG line icons.
+- `.table-wrap` now scrolls sideways on phones.
 
 ---
 
